@@ -1,0 +1,18 @@
+/* Loaded last, because these rules overrule all others. */
+
+/* Windows contrast themes replace all colours. Where the colour itself is the content, it stays. */
+@media (forced-colors: active) {
+  .swatch span, .dots span, .color-filter .dot span, .checker, .toggle i, .bud { forced-color-adjust: none; }
+  .swatch span, .dots span, .color-filter .dot span { border: 1px solid CanvasText; } .toggle i { background: Canvas; border: 1px solid CanvasText; } .toggle i::after { background: CanvasText; inset-block-start: 3px; inset-inline-start: 3px; } .toggle input:checked + i { background: Highlight; }
+  .swatch input:checked + span, .dots [aria-pressed='true'] span, .color-filter [aria-pressed='true'] span { outline: 3px solid Highlight; outline-offset: 2px; }
+  .choice input:checked + span, .levels input:checked + span, .tabs [aria-selected='true'], .dock [aria-pressed='true'], .pills [aria-pressed='true'], .color-filter .any[aria-pressed='true'] { outline: 3px solid Highlight; outline-offset: -3px; }
+}
+
+@media print {
+  html, body, .page, .reveal-room, .hero, .taste, .closing, .story-top, .contact-design, .art-pic { background: #fff !important; color: #000 !important; } * { animation: none !important; transition: none !important; text-shadow: none !important; }
+  .skip, .header, .footer, .tray, .filters, .btn, .text-btn, .text-link, .stepper, .reveal-actions, .reveal-more, .reveal-note, .touch-only, .reveal-side > .field, .closing-flower, .contact-design, .hero-art, .hero::after { display: none !important; }
+  .js .reveal { opacity: 1; } .js .field-row .field-stem { transform: none; } .hero, .taste, .closing, .story-top { min-height: 0; } .story-top { display: block; } .story-top img { width: 110mm; height: auto; margin-inline: auto; mask-image: none !important; } .story h1, :root[lang] .story h1 { margin: 0 !important; font-size: 30pt; } .story-top > div, .story-body, .story-values, .art, .taste-copy, .closing, .featured { padding: 14px 0 !important; } .story-body, .taste { display: block; } .story-body img, .taste-stage { display: none; } .lead, .story-body p { max-width: none; font-size: 15pt; } .story-values { background: none; } .hero-copy { padding: 0 !important; background: none !important; } .hero p, .taste-copy > p, .spec dt, .page-head p, .soon { color: #000; }
+  /* The finished bouquet and its details share one sheet. */
+  .reveal-room { display: block; min-height: 0; padding: 0; } .reveal-title { margin: 0 0 12px; font-size: 26pt; text-align: center; } .frame { position: static; width: 104mm; padding: 0; border: 0; margin: 0 auto 14px; } .reveal-side { max-width: none; font-size: 10pt; line-height: 1.45; }
+  .frame, .spec > div, li { break-inside: avoid; } .spec { margin-block-start: 0; } .spec > div { padding-block: 5px; border-color: #999; } .spec small { opacity: 1; }
+}
